@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.1] - 2026-12-14
+### Fixed
+- Moved `list_exchanges` to the order plant.
+
 ## [2.0.0] - 2026-11-23
 ### Improved
 - Historical data replay:

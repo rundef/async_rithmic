@@ -48,6 +48,14 @@ class OrderPlant(BasePlant):
         if self.accounts is None:
             self.accounts = await self.list_accounts()
 
+    async def list_exchanges(self):
+        return await self._send_and_collect(
+            template_id=342,
+            user=self.credentials["user"],
+            expected_response=dict(template_id=343),
+            account_id=None,
+        )
+
     async def list_accounts(self) -> list:
         """
         Return list of user's accounts

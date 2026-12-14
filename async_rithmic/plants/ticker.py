@@ -17,14 +17,6 @@ class TickerPlant(BasePlant):
         for symbol, exchange, depth_price in self._subscriptions["market_depth"]:
             await self.subscribe_to_market_depth(symbol, exchange, depth_price)
 
-    async def list_exchanges(self):
-        return await self._send_and_collect(
-            template_id=342,
-            user=self.credentials["user"],
-            expected_response=dict(template_id=343),
-            account_id=None,
-        )
-
     async def get_front_month_contract(self, symbol: str, exchange: str) -> str:
         """
         Get the current Front Month Contract of an underlying code and exchange, eg ES and CME
