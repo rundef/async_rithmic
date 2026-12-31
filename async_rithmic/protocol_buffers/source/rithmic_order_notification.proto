@@ -90,6 +90,7 @@ message RithmicOrderNotification
 	string            exchange_order_id      = 149238;
 	string            instrument_type        = 110116;
 	string            completion_reason      = 149273;
+	string            commission_fill_rate   = 156969;
 
 	 int32            quantity               = 112004;
 	 int32            quan_release_pending   = 112027;
