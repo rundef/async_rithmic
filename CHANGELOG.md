@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+### Fixed
+- Decode template 358 as `AccountAndUserUpdate` and deliver it through `on_account_and_user_update`. Map `UserAccountUpdate` to template 76.
+- Preserve `commission_fill_rate` on exchange and Rithmic order notifications.
+
 ## [2.0.1] - 2026-12-14
 ### Fixed
 - Moved `list_exchanges` to the order plant.

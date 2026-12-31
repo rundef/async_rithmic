@@ -545,5 +545,8 @@ class OrderPlant(BasePlant):
             # Bracket update
             await self.client.on_bracket_update.call_async(response)
 
+        elif response.template_id == 358:
+            await self.client.on_account_and_user_update.call_async(response)
+
         else:
             self.logger.warning(f"Unhandled inbound message with template_id={response.template_id}")

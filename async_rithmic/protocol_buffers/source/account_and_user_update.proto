@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package rti;
+
+message AccountAndUserUpdate
+	{
+	int32    template_id                                    = 154467;
+
+	string   update_type                                    = 154288;
+
+	string   fcm_id                                         = 154013;
+	string   ib_id                                          = 154014;
+
+	int32    ssboe                                          = 150100;
+	int32    usecs                                          = 150101;
+
+	string   access_type                                    = 154000; // 0 - read_only, 1 - read_write
+	string   source_user_id                                 = 154247;
+	string   user                                           = 131003;
+
+	string   account_id                                     = 154008;
+	string   account_name                                   = 154002;
+	string   account_status                                 = 154003;
+	string   cash_on_hand                                   = 156971;
+	string   orig_cash_on_hand                              = 156974;
+	string   delta_cash_on_hand                             = 156973;
+	string   loss_limit                                     = 154019;
+	string   buy_limit                                      = 154009;
+	string   max_limit_quantity                             = 110105;
+	string   sell_limit                                     = 154035;
+	string   min_margin_balance                             = 156976;
+	string   net_open_value_limit                           = 156988;
+	string   min_account_balance                            = 156968;
+	string   commission_fill_rate                           = 156969;
+	string   product_code                                   = 100749;
+	string   buy_margin_rate                                = 157003;
+	string   sell_margin_rate                               = 157004;
+	string   liq_only                                       = 153076;
+	string   mulitple_liq_auto_liq_threshold                = 153555;
+	string   multiple_liq_auto_liq_max_min_account_balance  = 153556;
+	string   multiple_liq_auto_liq_criteria                 = 153554;
+	string   ib_liq_only                                    = 153557;
+	string   ib_account_auto_liq                            = 153540;
+	string   ib_liq_only_on_auto_liq_flag                   = 153551;
+	string   ib_account_auto_liq_criteria                   = 153541;
+	string   ib_account_auto_liq_threshold                  = 153542;
+	string   user_defined_risk_limits_user                  = 153383;
+	string   user_risk_limits_status                        = 153520;
+	string   user_no_trade_time_ssm_start                   = 131045;
+	string   user_no_trade_time_ssm_stop                    = 131046;
+	string   user_account_auto_liq                          = 153530;
+	string   user_account_auto_liq_criteria                 = 153531;
+	string   user_account_auto_liq_threshold                = 153532;
+	string   user_auto_liq_max_min_account_balance          = 153533;
+	string   user_auto_liq_time_ssm                         = 131042;
+	string   multiple_liq_auto_liquidate                    = 153553;
+	string   user_liq_only                                  = 153536;
+
+	string   first_name                                     = 154216;
+	string   last_name                                      = 154217;
+	string   email_address                                  = 150110;
+
+	string   country_code                                   = 154712;
+	string   state_code                                     = 154713;
+
+	string   address_street_1                               = 144511;
+	string   address_street_2                               = 144512;
+	string   address_city                                   = 144513;
+	string   address_state                                  = 144514;
+	string   address_country                                = 144515;
+	string   address_zip                                    = 144519;
+
+	string   phone_residence                                = 144516;
+	string   phone_work                                     = 144517;
+	string   phone_mobile                                   = 144518;
+
+	string   type                                           = 154036;		// possbile values - 3 (trader), 2 (ib user), 1 (fcm user)
+	string   status                                         = 156975; 		// enabled or disabled
+	string   order_copy_status                              = 158206;		// enabled or disabled
+
+	string   exchange                                       = 110101;		// exchange related to market data entitlements
+	string   level_1_market_data                            = 153400;               // level_1 (top of book) entitlement status
+	string   level_2_market_data                            = 153217;               // level_2 (order book) entitlement status
+
+	string   app_entitlement                                = 153195;		// all or none
+	string   app_name                                       = 130002;
+
+	int32    tp_max_session_count                           = 140000;               // ticker_plant (market data) max session count
+	int32    op_max_session_count                           = 140012;               // order_plant max session count
+	}

@@ -34,6 +34,7 @@ TEMPLATES_MAP = {
 
     # Template 75 is a generic message sent in case of failures. (e.g. trying to place an order before logging in)
     75: pb.reject_pb2.Reject,
+    76: pb.user_account_update_pb2.UserAccountUpdate,
     # Forced logout occurs when a user exceeds the maximum number of concurrent sessions
     77: pb.forced_logout_pb2.ForcedLogout,
 
@@ -108,7 +109,7 @@ TEMPLATES_MAP = {
     352: pb.exchange_order_notification_pb2.ExchangeOrderNotification,
     353: pb.bracket_updates_pb2.BracketUpdates,
     357: pb.user_info_update_pb2.UserInfoUpdate,
-    358: pb.user_account_update_pb2.UserAccountUpdate, 
+    358: pb.account_and_user_update_pb2.AccountAndUserUpdate,
 
     3504: pb.request_exit_position_pb2.RequestExitPosition,
     3505: pb.response_exit_position_pb2.ResponseExitPosition,
@@ -488,10 +489,7 @@ class BasePlant(BackgroundTaskMixin):
 
         template_id = base.template_id
         if template_id not in TEMPLATES_MAP:
-            # Rithmic servers send templates newer than this map (e.g. 358 was
-            # observed on Rithmic 01 in production). An unknown frame is dropped
-            # with a warning instead of raising, so one unrecognized push cannot
-            # break response processing during a burst.
+            # An unrecognized push must not interrupt response processing.
             self.logger.warning(f"Skipping frame with unknown template ID: {template_id}")
             return None
 
